@@ -3,322 +3,661 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>নতুন দরবেশপুর দাখিল মাদ্রাসা</title>
-    <script src="html2pdf.bundle.min.js"></script>
-    <script>
-        if (typeof html2pdf === 'undefined') {
-            document.write('<script src="https://cloudflare.com"><\/script>');
-        }
-    </script>
+    <title>নতুন দরবেশপুর দাখিল মাদ্রাসা - অফিসিয়াল ওয়েবসাইট</title>
     <style>
-        * { box-sizing: border-box; }
-        body { font-family: 'Segoe UI', Tahoma, sans-serif; margin: 0; background: #eef3f2; color: #222; line-height: 1.6; }
-        .top-verse { background: #00251a; color: #fff; text-align: center; padding: 8px 12px; border-bottom: 2px solid #fbc02d; }
-        .top-verse p { margin: 2px 0; }
-        header { background: linear-gradient(135deg, #004d40, #00796b); color: #fff; padding: 22px 15px; }
-        .head-box { max-width: 1050px; margin: 0 auto; display: flex; align-items: center; gap: 18px; }
-        .logo { width: 105px; height: 105px; object-fit: contain; background: #fff; border-radius: 10px; padding: 5px; }
-        .ayat-panel { max-width: 1050px; margin: 14px auto 0; background: rgba(0,37,26,0.9); border: 1.5px solid #fbc02d; border-radius: 8px; padding: 10px; text-align: center; }
-        @media (max-width: 650px) { .head-box { flex-direction: column; text-align: center; } }
-        nav { background: #00332c; display: flex; justify-content: center; flex-wrap: wrap; position: sticky; top: 0; z-index: 99; }
-        nav a { color: #fff; padding: 11px 14px; text-decoration: none; font-weight: bold; font-size: 14px; }
-        nav a:hover { background: #00695c; }
-        .wrap { max-width: 1050px; margin: 20px auto; padding: 0 15px; }
-        .box { background: #fff; padding: 20px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
-        .box h2 { color: #004d40; border-bottom: 2px solid #00796b; padding-bottom: 6px; margin-top: 0; font-size: 20px; }
-        .about-row { display: grid; grid-template-columns: 1fr 1.4fr; gap: 18px; align-items: center; }
-        .about-row img { width: 100%; border-radius: 8px; }
-        @media (max-width: 700px) { .about-row { grid-template-columns: 1fr; } }
-        .notices { list-style: none; padding: 0; margin: 0; }
-        .notices li { padding: 10px 0; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-        .search-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; background: #f4fbf9; padding: 14px; border-radius: 8px; border: 1px solid #b2dfdb; margin-bottom: 12px; }
-        .search-grid select, .search-grid input { padding: 8px; border: 1px solid #80cbc4; border-radius: 5px; width: 100%; }
-        .btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 14px; }
-        .btn { padding: 9px 16px; border: none; border-radius: 5px; color: #fff; font-weight: bold; cursor: pointer; }
-        .ms-wrap { overflow-x: auto; }
-        #marksheet-area { width: 210mm; min-height: 290mm; margin: 0 auto; background: #fff; padding: 12mm; border: 2px solid #004d40; position: relative; }
-        .wm { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 300px; opacity: 0.08; pointer-events: none; }
-        .ms-top { display: flex; justify-content: space-between; border-bottom: 2px solid #004d40; padding-bottom: 8px; margin-bottom: 10px; }
-        .ms-top img { width: 78px; height: 78px; object-fit: contain; }
-        .g-tbl, .m-tbl { width: 100%; border-collapse: collapse; }
-        .g-tbl { width: 105px; font-size: 10px; }
-        .g-tbl th, .g-tbl td, .m-tbl th, .m-tbl td { border: 1px solid #333; padding: 5px; text-align: center; }
-        .m-tbl th { background: #004d40; color: #fff; }
-        .st-bar { display: flex; justify-content: space-between; background: #f4fbf9; padding: 8px; border: 1px solid #b2dfdb; margin-bottom: 10px; }
-        .sum-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; background: #e0f2f1; border: 1px solid #004d40; padding: 8px; text-align: center; font-weight: bold; margin: 12px 0 30px; }
-        .sigs { display: flex; justify-content: space-between; text-align: center; margin-top: 35px; }
-        .sig-item { width: 30%; }
-        .sig-item img { height: 42px; max-width: 130px; object-fit: contain; display: block; margin: 0 auto 4px; }
-        .sig-cap { border-top: 1px solid #333; padding-top: 4px; font-size: 12px; }
-        .staff-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 15px; }
-        .p-card { background: #f8fbfa; border: 1px solid #b2dfdb; border-radius: 8px; padding: 12px; text-align: center; }
-        .p-card img { width: 90px; height: 90px; border-radius: 50%; object-fit: cover; border: 3px solid #00695c; }
-        .gal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
-        .gal-card { border: 1px solid #ddd; border-radius: 8px; overflow: hidden; text-align: center; }
-        .gal-card img { width: 100%; height: 155px; object-fit: cover; display: block; }
-        footer { background: #00251a; color: #b2dfdb; text-align: center; padding: 16px; margin-top: 25px; font-size: 13px; }
-        @media print { body * { visibility: hidden; } #marksheet-area, #marksheet-area * { visibility: visible; } #marksheet-area { position: absolute; left: 0; top: 0; } }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f4f3;
+            color: #333;
+            line-height: 1.6;
+        }
+        /* সবার উপরের কালিমা তাইয়্যেবা সুন্দর লেখা আকারে */
+        .top-kalima-bar {
+            background: linear-gradient(90deg, #580606, #7a0a0a, #580606);
+            color: #f7e39c;
+            text-align: center;
+            padding: 8px 15px;
+            border-bottom: 2px solid #d4af37;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+        .kalima-arabic {
+            font-family: 'Traditional Arabic', 'Amiri', 'Scheherazade', serif;
+            font-size: 26px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            direction: rtl;
+            line-height: 1.5;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+        }
+        .kalima-meaning {
+            font-size: 13px;
+            color: #fff8e1;
+            margin-top: 2px;
+            letter-spacing: 0.2px;
+        }
+
+        header {
+            background: linear-gradient(135deg, rgba(0, 77, 64, 0.78), rgba(0, 105, 92, 0.74)), url('building.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: white;
+            padding: 26px 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+        .header-content {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex: 1;
+            min-width: 280px;
+            text-align: left;
+        }
+        .logo {
+            width: 98px;
+            height: 98px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #ffffff;
+            background-color: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            flex-shrink: 0;
+        }
+        .header-text h1 {
+            margin: 0;
+            font-size: 30px;
+            letter-spacing: 0.5px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+        }
+        .header-text p {
+            margin: 5px 0 0;
+            font-size: 15.5px;
+            color: #f1f8e9;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+        }
+        .badge {
+            display: inline-block;
+            background-color: rgba(0, 37, 26, 0.9);
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 13.5px;
+            margin-top: 8px;
+            border: 1px solid rgba(255,255,255,0.25);
+        }
+
+        /* হেডারের ডান পাশে আজকের কুরআনের আয়াত বক্স */
+        .header-ayat-box {
+            width: 380px;
+            max-width: 100%;
+            background: rgba(0, 37, 26, 0.85);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(212, 175, 55, 0.55);
+            border-left: 4px solid #f7e39c;
+            border-radius: 8px;
+            padding: 13px 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            text-align: left;
+            flex-shrink: 0;
+        }
+        .ayat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            padding-bottom: 6px;
+            margin-bottom: 8px;
+        }
+        .ayat-header h3 {
+            margin: 0;
+            color: #f7e39c;
+            font-size: 14.5px;
+        }
+        .ayat-day-badge {
+            background: #00695c;
+            color: #fff;
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
+        .arabic-text {
+            font-family: 'Traditional Arabic', 'Amiri', 'Scheherazade', serif;
+            font-size: 20px;
+            line-height: 1.7;
+            text-align: right;
+            direction: rtl;
+            color: #ffffff;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+        .bangla-meaning {
+            font-size: 13px;
+            color: #e0f2f1;
+            line-height: 1.5;
+            margin: 0 0 6px;
+        }
+        .surah-ref {
+            font-size: 11.5px;
+            color: #f7e39c;
+            font-weight: bold;
+            text-align: right;
+            margin: 0;
+        }
+
+        nav { background-color: #00332c; display: flex; justify-content: center; flex-wrap: wrap; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+        nav a { color: white; padding: 14px 18px; text-decoration: none; font-weight: bold; font-size: 15px; transition: 0.3s; }
+        nav a:hover { background-color: #00695c; }
+        
+        .container { max-width: 1140px; margin: 25px auto; padding: 0 15px; }
+
+        @media (max-width: 850px) {
+            .header-content { flex-direction: column; align-items: stretch; }
+            .header-ayat-box { width: 100%; box-sizing: border-box; }
+        }
+        @media (max-width: 600px) {
+            .header-left { flex-direction: column; text-align: center; gap: 12px; }
+            .kalima-arabic { font-size: 21px; }
+        }
+
+        .card { background: #ffffff; padding: 25px; margin-bottom: 22px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .card h2 { color: #004d40; border-bottom: 2px solid #00796b; padding-bottom: 8px; margin-top: 0; font-size: 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+        .count-badge { background-color: #00796b; color: white; font-size: 14px; padding: 4px 12px; border-radius: 20px; font-weight: normal; }
+        .building-img { width: 100%; max-height: 380px; object-fit: cover; border-radius: 6px; margin-bottom: 15px; border: 1px solid #ddd; background-color: #e0f2f1; }
+        
+        .notice-list { list-style: none; padding: 0; margin: 0; }
+        .notice-list li { padding: 14px 0; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        .notice-list li:last-child { border-bottom: none; }
+        .notice-info { flex: 1; min-width: 240px; }
+        .notice-title { color: #1a237e; text-decoration: none; font-weight: bold; font-size: 15.5px; display: block; margin-bottom: 4px; }
+        .notice-title:hover { color: #00695c; text-decoration: underline; }
+        .date { font-size: 12.5px; color: #555; background: #f0f4f3; padding: 2px 8px; border-radius: 4px; display: inline-block; }
+        .notice-actions { display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
+        .btn-pdf-view { background-color: #00695c; color: white; padding: 6px 12px; border-radius: 4px; text-decoration: none; font-size: 13px; font-weight: bold; transition: 0.3s; }
+        .btn-pdf-view:hover { background-color: #004d40; }
+        .btn-pdf-download { background-color: #c62828; color: white; padding: 6px 12px; border-radius: 4px; text-decoration: none; font-size: 13px; font-weight: bold; transition: 0.3s; display: inline-flex; align-items: center; gap: 4px; }
+        .btn-pdf-download:hover { background-color: #8e0000; }
+
+        .btn-group { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 15px; }
+        .btn { display: inline-block; background-color: #00695c; color: white; padding: 12px 20px; text-decoration: none; border-radius: 5px; font-weight: bold; transition: 0.3s; }
+        .btn:hover { background-color: #004d40; }
+        .btn-blue { background-color: #1565c0; }
+        .btn-blue:hover { background-color: #0d47a1; }
+        
+        /* শিক্ষক ও কর্মচারী কার্ডের ডিজাইন */
+        .staff-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 15px; }
+        .staff-card { background: #f4fbf9; border: 1px solid #cde8e2; border-radius: 8px; padding: 18px 12px; text-align: center; transition: 0.3s; display: flex; flex-direction: column; align-items: center; position: relative; }
+        .staff-card:hover { transform: translateY(-3px); box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
+        .index-tag { background-color: #004d40; color: #ffffff; font-size: 11.5px; font-weight: bold; padding: 2px 10px; border-radius: 12px; margin-bottom: 8px; letter-spacing: 0.4px; }
+        .staff-photo { width: 92px; height: 92px; border-radius: 50%; object-fit: cover; border: 3px solid #00796b; background-color: #e0f2f1; margin-bottom: 8px; }
+        .staff-card h3 { margin: 2px 0 4px; color: #00332c; font-size: 16px; }
+        .staff-card .designation { font-weight: bold; color: #00695c; font-size: 13.5px; margin: 0 0 8px; line-height: 1.4; }
+        .dob-box { font-size: 12px; color: #444; background: #ffffff; border: 1px solid #d5ebe6; padding: 4px 8px; border-radius: 5px; margin-bottom: 6px; width: 92%; }
+        .service-remaining { font-size: 12px; font-weight: bold; color: #004d40; background: #d9f2ec; border: 1px solid #9fd4c7; padding: 5px 8px; border-radius: 5px; width: 92%; line-height: 1.4; margin-top: auto; }
+        .service-retired { color: #b71c1c; background: #ffebee; border-color: #ef9a9a; }
+
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin-top: 15px; }
+        .gallery-item { background: #f9f9f9; border: 1px solid #ddd; border-radius: 6px; overflow: hidden; text-align: center; }
+        .gallery-item img { width: 100%; height: 170px; object-fit: cover; display: block; background-color: #e0f2f1; }
+        .gallery-item p { margin: 8px; font-size: 14px; color: #004d40; font-weight: bold; }
+
+        footer { background-color: #00251a; color: #b2dfdb; text-align: center; padding: 20px 15px; margin-top: 40px; font-size: 14px; }
     </style>
 </head>
 <body>
 
-<div class="top-verse">
-    <p dir="rtl" style="font-size:20px;color:#ffeb3b;font-weight:bold;">لَا إِلٰهَ إِلَّا اللّٰهُ مُحَمَّدٌ رَّسُوْلُ اللّٰهِ</p>
-    <p style="font-size:13px;">অর্থ: আল্লাহ ছাড়া কোনো সত্য ইলাহ নেই, হযরত মুহাম্মদ (সা.) আল্লাহর প্রেরিত রাসূল।</p>
+<!-- সবার উপরে কালিমা তাইয়্যেবা সুন্দর লেখা আকারে -->
+<div class="top-kalima-bar">
+    <div class="kalima-arabic">لَا إِلٰهَ إِلَّا اللّٰهُ مُحَمَّدٌ رَّسُوْلُ اللّٰهِ</div>
+    <div class="kalima-meaning">অর্থ: আল্লাহ ছাড়া কোনো ইলাহ (উপাস্য) নেই, হযরত মুহাম্মদ (সা.) আল্লাহর প্রেরিত রাসূল।</div>
 </div>
 
 <header>
-    <div class="head-box">
-        <img src="logo.jpg" alt="লোগো" class="logo">
-        <div>
-            <h1 style="margin:0;font-size:27px;">নতুন দরবেশপুর দাখিল মাদ্রাসা</h1>
-            <p style="margin:4px 0;">গোকুলখালি, মেহেরপুর সদর, মেহেরপুর | EIIN: ১১৮৩৩০ | কোড: ৬৪০২০৯২১০১</p>
+    <div class="header-content">
+        <!-- হেডারের বাম পাশে লোগো ও প্রতিষ্ঠানের তথ্য -->
+        <div class="header-left">
+            <img src="logo.jpg" alt="মাদ্রাসার লোগো" class="logo">
+            <div class="header-text">
+                <h1>নতুন দরবেশপুর দাখিল মাদ্রাসা</h1>
+                <p>নতুন দরবেশপুর, পোস্ট: গোকুলখালি, মেহেরপুর সদর, মেহেরপুর</p>
+                <div class="badge">EIIN: ১১৮৩৩০ | কোড: ৬৪০২০৯২১০১</div>
+            </div>
         </div>
-    </div>
-    <div class="ayat-panel">
-        <h4 style="margin:0 0 4px;color:#ffeb3b;">📖 আজকের কুরআনের আয়াত</h4>
-        <p id="ayat-ar" dir="rtl" style="font-size:22px;font-weight:bold;margin:4px 0;"></p>
-        <p id="ayat-bn" style="font-size:14px;margin:0;"></p>
+
+        <!-- হেডারের ডান পাশে আজকের কুরআনের আয়াত -->
+        <div class="header-ayat-box">
+            <div class="ayat-header">
+                <h3>📖 আজকের কুরআনের আয়াত</h3>
+                <span class="ayat-day-badge" id="ayat-date">প্রতিদিনের বাণী</span>
+            </div>
+            <div class="arabic-text" id="ayat-arabic"></div>
+            <p class="bangla-meaning" id="ayat-meaning"></p>
+            <p class="surah-ref" id="ayat-ref"></p>
+        </div>
     </div>
 </header>
 
 <nav>
-    <a href="#about">পরিচিতি</a>
-    <a href="#notice">নোটিশ</a>
-    <a href="#result">ফলাফল</a>
-    <a href="#teachers">শিক্ষকমণ্ডলী</a>
-    <a href="#staff">কর্মচারীবৃন্দ</a>
-    <a href="#gallery">গ্যালারি</a>
+    <a href="#about">মাদ্রাসা পরিচিতি</a>
+    <a href="#notice">নোটিশ বোর্ড</a>
+    <a href="#dakhil-teachers">দাখিল শিক্ষক (১৪)</a>
+    <a href="#ibtedayi-teachers">এবতেদায়ী শিক্ষক (০৩)</a>
+    <a href="#staff">কর্মচারীবৃন্দ (০৪)</a>
+    <a href="#gallery">ফটো গ্যালারি</a>
     <a href="#contact">যোগাযোগ</a>
-</nav><div class="wrap">
-  <section class="box" id="about">
-    <h2>মাদ্রাসা পরিচিতি</h2>
-    <div class="about-row">
-      <img src="building.jpg" alt="মাদ্রাসা ভবন">
-      <p>১৯৬৯ সালে স্থাপিত আমাদের এই শিক্ষা প্রতিষ্ঠানটি দ্বীনি ও আধুনিক শিক্ষার সমন্বয়ে শিক্ষার্থীদের যোগ্য নাগরিক হিসেবে গড়ে তুলছে।</p>
-    </div>
-  </section>
+</nav>
 
-  <section class="box" id="notice">
-    <h2>জরুরি নোটিশ বোর্ড</h2>
-    <ul class="notices">
-      <li><span>📌 বার্ষিক পরীক্ষার ফলাফল প্রকাশ সংক্রান্ত বিজ্ঞপ্তি</span><span>২৯ ডিসেম্বর ২০২৬</span></li>
-      <li><span>📌 নতুন শিক্ষাবর্ষে ভর্তি সংক্রান্ত জরুরি বিজ্ঞপ্তি</span><span>২৫ ডিসেম্বর ২০২৬</span></li>
-    </ul>
-  </section>
+<div class="container">
+    <!-- মাদ্রাসা পরিচিতি ও ভবনের ছবি -->
+    <div class="card" id="about">
+        <h2>মাদ্রাসা পরিচিতি</h2>
+        <img src="building.jpg" alt="নতুন দরবেশপুর দাখিল মাদ্রাসা ভবন" class="building-img">
+        <p><strong>নতুন দরবেশপুর দাখিল মাদ্রাসা</strong> মেহেরপুর সদর উপজেলার গোকুলখালি অঞ্চলের একটি স্বনামধন্য দ্বীনি ও আধুনিক শিক্ষা প্রতিষ্ঠান। ইসলামি মূল্যবোধের পাশাপাশি আধুনিক ও বিজ্ঞানসম্মত শিক্ষার সমন্বয়ে শিক্ষার্থীদের যোগ্য নাগরিক হিসেবে গড়ে তোলাই আমাদের প্রধান লক্ষ্য। অভিজ্ঞ শিক্ষকমণ্ডলীর নিবিড় তত্ত্বাবধানে এখানে পাঠদান পরিচালিত হয়।</p>
+    </div>
 
-  <section class="box" id="result">
-    <h2>📊 পরীক্ষার ফলাফল</h2>
-    <div class="search-grid">
-      <select id="yr"><option value="2026">২০২৬</option><option value="2027">২০২৭</option></select>
-      <select id="ex"><option value="annual">বার্ষিক</option><option value="half">অর্ধ-বার্ষিক</option></select>
-      <select id="cl"><option value="6">৬ষ্ঠ</option><option value="7" selected>৭ম</option><option value="8">৮ম</option><option value="9">৯ম</option><option value="10">১০ম</option></select>
-      <input type="text" id="rl" placeholder="রোল নম্বর লিখুন">
+    <!-- নোটিশ বোর্ড -->
+    <div class="card" id="notice">
+        <h2>
+            <span>জরুরি নোটিশ বোর্ড</span>
+            <span class="count-badge">PDF নোটিশ ডাউনলোড</span>
+        </h2>
+        <ul class="notice-list">
+            <li>
+                <div class="notice-info">
+                    <a href="notice1.pdf" target="_blank" class="notice-title">📌 বার্ষিক পরীক্ষার ফলাফল ২০২৬ প্রকাশ সংক্রান্ত বিজ্ঞপ্তি</a>
+                    <span class="date">📅 প্রকাশের তারিখ: ২৯ ডিসেম্বর ২০২৬</span>
+                </div>
+                <div class="notice-actions">
+                    <a href="notice1.pdf" target="_blank" class="btn-pdf-view">👁️ দেখুন</a>
+                    <a href="notice1.pdf" download="Barshik_Folafol_Notice_2026.pdf" class="btn-pdf-download">⬇️ PDF ডাউনলোড</a>
+                </div>
+            </li>
+            <li>
+                <div class="notice-info">
+                    <a href="notice2.pdf" target="_blank" class="notice-title">📌 আগামী শিক্ষাবর্ষে ইবতেদায়ি ও দাখিল শ্রেণিতে ভর্তি বিজ্ঞপ্তি</a>
+                    <span class="date">📅 প্রকাশের তারিখ: ২৫ ডিসেম্বর ২০২৬</span>
+                </div>
+                <div class="notice-actions">
+                    <a href="notice2.pdf" target="_blank" class="btn-pdf-view">👁️ দেখুন</a>
+                    <a href="notice2.pdf" download="Vorti_Biggopti_2027.pdf" class="btn-pdf-download">⬇️ PDF ডাউনলোড</a>
+                </div>
+            </li>
+            <li>
+                <div class="notice-info">
+                    <a href="notice3.pdf" target="_blank" class="notice-title">📌 মাদ্রাসার শীতকালীন ছুটি ও নতুন ক্লাস রুটিন সংক্রান্ত নোটিশ</a>
+                    <span class="date">📅 প্রকাশের তারিখ: ২০ ডিসেম্বর ২০২৬</span>
+                </div>
+                <div class="notice-actions">
+                    <a href="notice3.pdf" target="_blank" class="btn-pdf-view">👁️ দেখুন</a>
+                    <a href="notice3.pdf" download="Chuti_O_Class_Routine_Notice.pdf" class="btn-pdf-download">⬇️ PDF ডাউনলোড</a>
+                </div>
+            </li>
+            <li>
+                <div class="notice-info">
+                    <a href="notice4.pdf" target="_blank" class="notice-title">📌 অভিভাবক সমাবেশ ও শিক্ষার মানোন্নয়ন সংক্রান্ত জরুরি বিজ্ঞপ্তি</a>
+                    <span class="date">📅 প্রকাশের তারিখ: ১৫ ডিসেম্বর ২০২৬</span>
+                </div>
+                <div class="notice-actions">
+                    <a href="notice4.pdf" target="_blank" class="btn-pdf-view">👁️ দেখুন</a>
+                    <a href="notice4.pdf" download="Ovibhabok_Somabesh_Notice.pdf" class="btn-pdf-download">⬇️ PDF ডাউনলোড</a>
+                </div>
+            </li>
+        </ul>
     </div>
-    <div class="btns">
-      <button class="btn" style="background:#00695c" onclick="findRes()">🔍 দেখুন</button>
-      <button class="btn" style="background:#c62828" onclick="getPDF()">📥 PDF</button>
-      <button class="btn" style="background:#1565c0" onclick="window.print()">🖨 প্রিন্ট</button>
-    </div>
-    <div class="ms-wrap">
-      <div id="marksheet-area">
-        <img src="logo.jpg" class="wm" alt="">
-        <div class="ms-top">
-          <img src="logo.jpg" alt="লোগো">
-          <div style="text-align:center;flex:1;">
-            <h3 style="margin:0;color:#004d40;">নতুন দরবেশপুর দাখিল মাদ্রাসা</h3>
-            <p style="margin:2px 0;font-size:13px;">গোকুলখালি, মেহেরপুর সদর, মেহেরপুর</p>
-            <strong id="ms-sub">বার্ষিক পরীক্ষার ফলাফল ২০২৬</strong>
-          </div>
-          <table class="g-tbl"><tr><th>Marks</th><th>Grade</th><th>GPA</th></tr><tr><td>80-100</td><td>A+</td><td>5.00</td></tr><tr><td>33-39</td><td>D</td><td>1.00</td></tr><tr><td>0-32</td><td>F</td><td>0.00</td></tr></table>
+
+    <!-- ফলাফল ও ভর্তি -->
+    <div class="card" id="academic">
+        <h2>পরীক্ষার ফলাফল ও অনলাইন ভর্তি</h2>
+        <p>শিক্ষার্থীরা নিচের বাটনে ক্লিক করে বার্ষিক পরীক্ষার ফলাফল দেখতে পারবে এবং নতুন শিক্ষার্থীরা অনলাইনে ভর্তির আবেদন করতে পারবে।</p>
+        <div class="btn-group">
+            <a href="result2026.pdf" download="Barshik_Result_2026.pdf" class="btn">📊 পরীক্ষার ফলাফল (PDF) ডাউনলোড</a>
+            <a href="admission_form.pdf" download="Online_Admission_Form.pdf" class="btn btn-blue">📝 ভর্তি ফর্ম (PDF) ডাউনলোড</a>
         </div>
-        <div class="st-bar"><span>নাম: <strong id="s-name">-</strong></span><span>রোল: <strong id="s-roll">-</strong></span></div>
-        <table class="m-tbl"><thead><tr><th>ক্রমিক</th><th>বিষয়</th><th>নম্বর</th><th>গ্রেড</th><th>পয়েন্ট</th></tr></thead><tbody id="m-body"></tbody></table>
-        <div class="sum-grid"><div>মোট: <span id="t-num">0</span></div><div>GPA: <span id="t-gpa">0.00</span></div><div>ফলাফল: <span id="t-stat">-</span></div><div>অবস্থান: <span id="t-pos">-</span></div></div>
-        <div class="sigs">
-          <div class="sig-item"><img src="signatures/sig_maker.png" onerror="this.src='sig_maker.png'" alt=""><div class="sig-cap">ফলাফল প্রস্তুতকারী</div></div>
-          <div class="sig-item"><img id="c-sig" src="signatures/sig_class_7.png" onerror="this.src='sig_class_7.png'" alt=""><div class="sig-cap">শ্রেণিশিক্ষক</div></div>
-          <div class="sig-item"><img src="signatures/sig_super.png" onerror="this.src='sig_super.png'" alt=""><div class="sig-cap">সুপারিনটেনডেন্ট</div></div>
+    </div>
+
+    <!-- ১. দাখিল শাখার শিক্ষকমণ্ডলী (১৪ জন) -->
+    <div class="card" id="dakhil-teachers">
+        <h2>
+            <span>দাখিল শাখার শিক্ষকমণ্ডলী</span>
+            <span class="count-badge">মোট দাখিল শিক্ষক: ১৪ জন</span>
+        </h2>
+        <div class="staff-grid">
+            <div class="staff-card" data-dob="1972-02-05">
+                <span class="index-tag">ইনডেক্স: K362361</span>
+                <img src="dakhil1.jpg" alt="মোঃ শামসুল ইসলাম" class="staff-photo">
+                <h3>মোঃ শামসুল ইসলাম</h3>
+                <p class="designation">সুপারিনটেনডেন্ট</p>
+                <div class="dob-box">জন্ম তারিখ: <span class="dob-text"></span></div>
+                <div class="service-remaining"></div>
+            </div>
+            <div class="staff-card" data-dob="1975-01-05">
+                <span class="index-tag">ইনডেক্স: K369449</span>
+                <img src="dakhil2.jpg" alt="মোঃ আতিকুর রহমান" class="staff-photo">
+                <h3>মোঃ আতিকুর রহমান</h3>
+                <p class="designation">সহকারী সুপারিনটেনডেন্ট</p>
+                <div class="dob-box">জন্ম তারিখ: <span class="dob-text"></span></div>
+                <div class="service-remaining"></div>
+            </div>
+            <div class="staff-card" data-dob="1967-03-15">
+                <span class="index-tag">ইনডেক্স: K366365</span>
+                <img src="dakhil3.jpg" alt="মোঃ আব্দুল আলিম" class="staff-photo">
+                <h3>মোঃ আব্দুল আলিম</h3>
+                <p class="designation">সহকারী শিক্ষক / মৌলভী</p>
+                <div class="dob-box">জন্ম তারিখ: <span class="dob-text"></span></div>
+                <div class="service-remaining"></div>
+            </div>
+            <div class="staff-card" data-dob="1969-02-24">
+                <span class="index-tag">ইনডেক্স: K373679</span>
+                <img src="dakhil4.jpg" alt="মোঃ আরজুল্লাহ রহমান" class="staff-photo">
+                <h3>মোঃ আরজুল্লাহ রহমান</h3>
+                <p class="designation">সহকারী শিক্ষক (সাধারণ)</p>
+                <div class="dob-box">জন্ম তারিখ: <span class="dob-text"></span></div>
+                <div class="service-remaining"></div>
+            </div>
+            <div class="staff-card" data-dob="1971-01-03">
+                <span class="index-tag">ইনডেক্স: K366360</span>
+                <img src="dakhil5.jpg" alt="মোঃ ময়েজউদ্দিন" class="staff-photo">
+                <h3>মোঃ ময়েজউদ্দিন</h3>
+                <p class="designation">সহকারী মৌলভী (আরবি)</p>
+                <div class="dob-box">জন্ম তারিখ: <span class="dob-text"></span></div>
+                <div class="service-remaining"></div>
+            </div>
+            <div class="staff-card" data-dob="1972-03-04">
+                <span class="index-tag">ইনডেক্স: K366362</span>
+                <img src="dakhil6.jpg" alt="মোঃ পিয়ারুল ইসলাম" class="staff-photo">
+                <h3>মোঃ পিয়ারুল ইসলাম</h3>
+                <p class="designation">সহকারী মৌলভী (আরবি)</p>
+                <div class="dob-box">জন্ম তারিখ: <span class="dob-text"></span></div>
+                <div class="service-remaining"></div>
+            </div>
+            <div class="staff-card" data-dob="1985-10-24">
+                <span class="index-tag">ইনডেক্স: N2122296</span>
+                <img src="dakhil7.jpg" alt="মোছাঃ কাজুরী বিশ্বাস" class="staff-photo">
+                <h3>মোছাঃ কাজুরী বিশ্বাস</h3>
+                <p class="designation">সহকারী শিক্ষক (কম্পিউটার)</p>
+                <div class="dob-box">জন্ম তারিখ: <span class="dob-text"></span></div>
+                <div class="service-remaining"></div>
+            </div>
+            <div class="staff-card" data-dob="1985-11-01">
+                <span class="index-tag">ইনডেক্স: M0023418</span>
+                <img src="dakhil8.jpg" alt="মোমেনা খাতুন" class="staff-photo">
+                <h3>মোমেনা খাতুন</h3>
+                <p class="designation">সহকারী শিক্ষক (ইংরেজি)</p>
+                <div class="dob-box">জন্ম তারিখ: <span class="dob-text"></span></div>
+                <div class="service-remaining"></div>
+            </div>
+            <div class="staff-card" data-dob="1988-01-12">
+                <span class="index-tag">ইনডেক্স: M0048899</span>
+                <img src="dakhil9.jpg" alt="মাহমুদুর রহমান" class="staff-photo">
+                <h3>মাহমুদুর রহমান</h3>
+                <p class="designation">সহকারী মৌলভী (আরবি)</p>
+                <div class="dob-box">জন্ম তারিখ: <span class="dob-text"></span></div>
+                <div class="service-remaining"></div>
+            </div>
+            <div class="staff-card" data-dob="1988-06-06">
+                <span class="index-tag">ইনডেক্স: M0047523</span>
+                <img src="dakhil10.jpg" alt="মোছাঃ এলেনা আসমা" class="staff-photo">
+                <h3>মোছাঃ এলেনা আসমা</h3>
+                <p class="designation">সহকারী শিক্ষক (বাংলা)</p>
+                <div class="dob-box">জন্ম তারিখ: <span class="dob-text"></span></div>
+                <div class="service-remaining"></div>
+            </div>
+            <div class="staff-card" data-dob="1992-01-01">
+                <span class="index-tag">ইনডেক্স: M0060541</span>
+                <img src="dakhil11.jpg" alt="এস. এম. তাহির" class="staff-photo">
+                <h3>এস. এম. তাহির</h3>
+                <p class="designation">সহকারী শিক্ষক (গণিত)</p>
+                <div class="dob-box">জন্ম তারিখ: <span class="dob-text"></span></div>
+                <div class="service-remaining"></div>
+            </div>
+            <div class="staff-card" data-dob="1996-05-19">
+                <span class="index-tag">ইনডেক্স: M0059353</span>
+                <img src="dakhil12.jpg" alt="রোসনী খাতুন" class="staff-photo">
+                <h3>রোসনী খাতুন</h3>
+                <p class="designation">সহকারী শিক্ষক (সামাজিক বিজ্ঞান)</p>
+                <div class="dob-box">জন্ম তারিখ: <span class="dob-text"></span></div>
+                <div class="service-remaining"></div>
+            </div>
+            <div class="staff-card" data-dob="1972-02-02">
+                <span class="index-tag">ইনডেক্স: K366366</span>
+                <img src="dakhil13.jpg" alt="মোঃ ফরিদ উদ্দিন" class="staff-photo">
+                <h3>মোঃ ফরিদ উদ্দিন</h3>
+                <p class="designation">জুনিয়র শিক্ষক / কারী (দাখিল শাখা)</p>
+                <div class="dob-box">জন্ম তারিখ: <span class="dob-text"></span></div>
+                <div class="service-remaining"></div>
+            </div>
+            <div class="staff-card" data-dob="1970-11-28">
+                <span class="index-tag">ইনডেক্স: K366363</span>
+                <img src="dakhil14.jpg" alt="মোঃ ওমর ফারুক" class="staff-photo">
+                <h3>মোঃ ওমর ফারুক</h3>
+                <p class="designation">জুনিয়র শিক্ষক / কারী (দাখিল শাখা)</p>
+                <div class="dob-box">জন্ম তারিখ: <span class="dob-text"></span></div>
+                <div class="service-remaining"></div>
+            </div>
         </div>
-      </div>
     </div>
-  </section>
-<section class="box" id="teachers">
-    <h2>আমাদের শিক্ষকমণ্ডলী</h2>
-    <div class="staff-grid" id="teacher-list"></div>
-  </section>
 
-  <section class="box" id="staff">
-    <h2>কর্মচারীবৃন্দ</h2>
-    <div class="staff-grid" id="staff-list"></div>
-  </section>
-
-  <section class="box" id="gallery">
-    <h2>ফটো গ্যালারি</h2>
-    <div class="gal-grid">
-      <div class="gal-card"><img src="gallery1.jpg" onerror="this.src='building.jpg'" alt=""><p style="margin:6px;font-weight:bold;">মাদ্রাসা ক্যাম্পাস</p></div>
-      <div class="gal-card"><img src="gallery2.jpg" onerror="this.src='building.jpg'" alt=""><p style="margin:6px;font-weight:bold;">বার্ষিক ক্রীড়া ও পুরস্কার</p></div>
-      <div class="gal-card"><img src="gallery3.jpg" onerror="this.src='building.jpg'" alt=""><p style="margin:6px;font-weight:bold;">ক্লাসরুম কার্যক্রম</p></div>
-      <div class="gal-card"><img src="gallery4.jpg" onerror="this.src='building.jpg'" alt=""><p style="margin:6px;font-weight:bold;">মিলাদ ও দোয়া মাহফিল</p></div>
+    <!-- ২. এবতেদায়ী শাখার শিক্ষকমণ্ডলী (০৩ জন) -->
+    <div class="card" id="ibtedayi-teachers">
+        <h2>
+            <span>এবতেদায়ী শাখার শিক্ষকমণ্ডলী</span>
+            <span class="count-badge">মোট এবতেদায়ী শিক্ষক: ০৩ জন</span>
+        </h2>
+        <div class="staff-grid">
+            <div class="staff-card" data-dob="1969-07-15">
+                <span class="index-tag">ইনডেক্স: K366368</span>
+                <img src="ibtedayi1.jpg" alt="মোঃ মজিবর রহমান" class="staff-photo">
+                <h3>মোঃ মজিবর রহমান</h3>
+                <p class="designation">জুনিয়র শিক্ষক / মৌলভী (এবতেদায়ী)</p>
+                <div class="dob-box">জন্ম তারিখ: <span class="dob-text"></span></div>
+                <div class="service-remaining"></div>
+            </div>
+            <div class="staff-card" data-dob="1971-12-28">
+                <span class="index-tag">ইনডেক্স: K366367</span>
+                <img src="ibtedayi2.jpg" alt="গোলাম মোস্তফা" class="staff-photo">
+                <h3>গোলাম মোস্তফা</h3>
+                <p class="designation">জুনিয়র শিক্ষক / মৌলভী (এবতেদায়ী)</p>
+                <div class="dob-box">জন্ম তারিখ: <span class="dob-text"></span></div>
+                <div class="service-remaining"></div>
+            </div>
+            <div class="staff-card" data-dob="1977-01-01">
+                <span class="index-tag">ইনডেক্স: K369450</span>
+                <img src="ibtedayi3.jpg" alt="মোঃ আঃ খালেক" class="staff-photo">
+                <h3>মোঃ আঃ খালেক</h3>
+                <p class="designation">জুনিয়র শিক্ষক / মৌলভী (এবতেদায়ী)</p>
+                <div class="dob-box">জন্ম তারিখ: <span class="dob-text"></span></div>
+                <div class="service-remaining"></div>
+            </div>
+        </div>
     </div>
-  </section>
 
-  <section class="box" id="contact">
-    <h2>যোগাযোগের ঠিকানা</h2>
-    <p><strong>প্রতিষ্ঠান:</strong> নতুন দরবেশপুর দাখিল মাদ্রাসা (স্থাপিত: ১৯৬৯ ইং | EIIN: ১১৮৩৩০)</p>
-    <p><strong>ঠিকানা:</strong> দরবেশপুর, পোস্ট: গোকুলখালি, মেহেরপুর সদর, মেহেরপুর।</p>
-    <p><strong>মোবাইল:</strong> ০১৩০৯-১১৮৩৩০, ০১৭১৮-০১৮৭১১ | <strong>ইমেইল:</strong> m118330@gmail.com</p>
-  </section>
+    <!-- ৩. কর্মচারীবৃন্দ (০৪ জন) -->
+    <div class="card" id="staff">
+        <h2>
+            <span>অফিস ও সহায়ক কর্মচারীবৃন্দ</span>
+            <span class="count-badge">মোট কর্মচারী: ০৪ জন</span>
+        </h2>
+        <div class="staff-grid">
+            <div class="staff-card" data-dob="1983-05-21">
+                <span class="index-tag">ইনডেক্স: N2099115</span>
+                <img src="staff1.jpg" alt="মোঃ ওমর ফারুক" class="staff-photo">
+                <h3>মোঃ ওমর ফারুক</h3>
+                <p class="designation">অফিস সহায়ক (এমএলএসএস)</p>
+                <div class="dob-box">জন্ম তারিখ: <span class="dob-text"></span></div>
+                <div class="service-remaining"></div>
+            </div>
+            <div class="staff-card" data-dob="1983-10-18">
+                <span class="index-tag">ইনডেক্স: N2104666</span>
+                <img src="staff2.jpg" alt="মোঃ মিজানুর রহমান" class="staff-photo">
+                <h3>মোঃ মিজানুর রহমান</h3>
+                <p class="designation">অফিস সহায়ক (এমএলএসএস)</p>
+                <div class="dob-box">জন্ম তারিখ: <span class="dob-text"></span></div>
+                <div class="service-remaining"></div>
+            </div>
+            <div class="staff-card" data-dob="2000-01-10">
+                <span class="index-tag">ইনডেক্স: M0032150</span>
+                <img src="staff3.jpg" alt="মোঃ ইকবাল হাসান" class="staff-photo">
+                <h3>মোঃ ইকবাল হাসান</h3>
+                <p class="designation">নিরাপত্তা প্রহরী (Security Guard)</p>
+                <div class="dob-box">জন্ম তারিখ: <span class="dob-text"></span></div>
+                <div class="service-remaining"></div>
+            </div>
+            <div class="staff-card" data-dob="2001-07-06">
+                <span class="index-tag">ইনডেক্স: M0034038</span>
+                <img src="staff4.jpg" alt="সুমনা খাতুন" class="staff-photo">
+                <h3>সুমনা খাতুন</h3>
+                <p class="designation">আয়া (Ayah)</p>
+                <div class="dob-box">জন্ম তারিখ: <span class="dob-text"></span></div>
+                <div class="service-remaining"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ৪. ফটো গ্যালারি -->
+    <div class="card" id="gallery">
+        <h2>ফটো গ্যালারি</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="gallery1.jpg" alt="মাদ্রাসা ক্যাম্পাস">
+                <p>মাদ্রাসা ক্যাম্পাস ও ভবন</p>
+            </div>
+            <div class="gallery-item">
+                <img src="gallery2.jpg" alt="বার্ষিক ক্রীড়া ও সাংস্কৃতিক অনুষ্ঠান">
+                <p>বার্ষিক ক্রীড়া ও পুরস্কার বিতরণ</p>
+            </div>
+            <div class="gallery-item">
+                <img src="gallery3.jpg" alt="পাঠদান কার্যক্রম">
+                <p>শ্রেণিকক্ষে পাঠদান কার্যক্রম</p>
+            </div>
+            <div class="gallery-item">
+                <img src="gallery4.jpg" alt="জাতীয় দিবস উদযাপন">
+                <p>জাতীয় দিবস উদযাপন</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- যোগাযোগ -->
+    <div class="card" id="contact">
+        <h2>যোগাযোগের ঠিকানা</h2>
+        <p><strong>প্রতিষ্ঠানের নাম:</strong> নতুন দরবেশপুর দাখিল মাদ্রাসা (EIIN: ১১৮৩৩০)</p>
+        <p><strong>ঠিকানা:</strong> নতুন দরবেশপুর, পোস্ট: গোকুলখালি, মেহেরপুর সদর, মেহেরপুর।</p>
+        <p><strong>মোবাইল নম্বর:</strong> ০১৩০৯-১১৮৩৩০, ০১৭১৮-০১৮৭১১</p>
+        <p><strong>ইমেইল:</strong> <a href="mailto:m118330@gmail.com" style="color: #004d40;">m118330@gmail.com</a></p>
+    </div>
 </div>
 
 <footer>
-  <p>&copy; ২০২৬ নতুন দরবেশপুর দাখিল মাদ্রাসা | সর্বস্বত্ব সংরক্ষিত</p>
+    <p>&copy; ২০২৬ নতুন দরবেশপুর দাখিল মাদ্রাসা | সর্বস্বত্ব সংরক্ষিত</p>
+    <p style="font-size: 12px; margin-top: 5px;">ইআইআইএন (EIIN): ১১৮৩৩০ | মেহেরপুর সদর, মেহেরপুর</p>
 </footer>
 
 <script>
-// ১. আজকের কুরআনের আয়াত
-const ayatList = [
-  { ar: "اِقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ", bn: "“পড় তোমার প্রতিপালকের নামে, যিনি সৃষ্টি করেছেন।” — (সূরা আল-আলাক: ১)" },
-  { ar: "وَقُل رَّبِّ زِدْنِي عِلْمًا", bn: "“এবং বলুন, হে আমার প্রতিপালক! আমার জ্ঞান বৃদ্ধি করে দিন।” — (সূরা ত্বা-হা: ১১৪)" },
-  { ar: "فَإِنَّ مَعَ الْعُسْرِ يُسْرًا", bn: "“নিশ্চয়ই কষ্টের সাথেই স্বস্তি রয়েছে।” — (সূরা আল-ইনশিরাহ: ৬)" },
-  { ar: "إِنَّ اللَّهَ مَعَ الصَّابِرِينَ", bn: "“নিশ্চয়ই আল্লাহ ধৈর্যশীলদের সাথে আছেন।” — (সূরা আল-বাকারা: ১৫৩)" },
-  { ar: "فَاذْكُرُونِي أَذْكُرْكُمْ", bn: "“অতএব তোমরা আমাকে স্মরণ করো, আমিও তোমাদের স্মরণ করব।” — (সূরা আল-বাকারা: ১৫২)" }
-];
-const todayIdx = new Date().getDate() % ayatList.length;
-document.getElementById("ayat-ar").textContent = ayatList[todayIdx].ar;
-document.getElementById("ayat-bn").textContent = ayatList[todayIdx].bn;
+    // ১. প্রতিদিনের কুরআনের আয়াত প্রদর্শন
+    const dailyAyats = [
+        { arabic: "رَبِّ زِدْنِي عِلْمًا", meaning: "অর্থ: হে আমার পালনকর্তা! আমার জ্ঞান বৃদ্ধি করে দিন।", ref: "সূরা ত্বা-হা, আয়াত: ১১৪" },
+        { arabic: "فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ", meaning: "অর্থ: অতএব তোমরা আমাকে স্মরণ করো, আমিও তোমাদের স্মরণ করব। আর আমার কৃতজ্ঞতা প্রকাশ করো এবং অকৃতজ্ঞ হয়ো না।", ref: "সূরা আল-বাকারা, আয়াত: ১৫২" },
+        { arabic: "فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا", meaning: "অর্থ: নিশ্চয়ই কষ্টের সাথেই স্বস্তি রয়েছে। অবশ্যই কষ্টের সাথেই স্বস্তি রয়েছে।", ref: "সূরা আল-ইনশিরাহ, আয়াত: ৫-৬" },
+        { arabic: "وَاصْبِرُوا ۚ إِنَّ اللَّهَ مَعَ الصَّابِرِينَ", meaning: "অর্থ: আর তোমরা ধৈর্য ধারণ করো; নিশ্চয়ই আল্লাহ ধৈর্যশীলদের সাথে আছেন।", ref: "সূরা আল-আনফাল, আয়াত: ৪৬" },
+        { arabic: "وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ", meaning: "অর্থ: আর যে ব্যক্তি আল্লাহর ওপর ভরসা করে, তার জন্য আল্লাহই যথেষ্ট।", ref: "সূরা আত-তালাক, আয়াত: ৩" },
+        { arabic: "لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا", meaning: "অর্থ: আল্লাহ কাউকে তার সাধ্যাতীত কোনো কাজের ভার দেন না।", ref: "সূরা আল-বাকারা, আয়াত: ২৮৬" },
+        { arabic: "إِنَّ اللَّهَ يَأْمُرُ بِالْعَدْلِ وَالْإِحْسَانِ", meaning: "অর্থ: নিশ্চয়ই আল্লাহ ন্যায়বিচার ও সদাচরণের নির্দেশ দেন।", ref: "সূরা আন-নাহল, আয়াত: ৯০" },
+        { arabic: "وَقُل رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا", meaning: "অর্থ: এবং বলো, হে আমার পালনকর্তা! তাদের (পিতা-মাতার) প্রতি দয়া করুন, যেমন শৈশবে তাঁরা আমাকে লালন-পালন করেছিলেন।", ref: "সূরা বনী ইসরাঈল, আয়াত: ২৪" },
+        { arabic: "يَا أَيُّهَا الَّذِينَ آمَنُوا اسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ", meaning: "অর্থ: হে মুমিনগণ! তোমরা ধৈর্য ও সালাতের মাধ্যমে সাহায্য প্রার্থনা করো।", ref: "সূরা আল-বাকারা, আয়াত: ১৫৩" },
+        { arabic: "وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰ", meaning: "অর্থ: আর অচিরেই তোমার পালনকর্তা তোমাকে এমন দান করবেন যে, তুমি সন্তুষ্ট হয়ে যাবে।", ref: "সূরা আদ-দুহা, আয়াত: ৫" },
+        { arabic: "إِنَّ أَكْرَمَكُمْ عِندَ اللَّهِ أَتْقَاكُمْ", meaning: "অর্থ: নিশ্চয়ই তোমাদের মধ্যে আল্লাহর কাছে সেই ব্যক্তিই অধিক মর্যাদাবান, যে তোমাদের মধ্যে অধিক তাকওয়াবান (পরহেজগার)।", ref: "সূরা আল-হুজুরাত, আয়াত: ১৩" },
+        { arabic: "وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَىٰ ۖ وَلَا تَعَاوَنُوا عَلَى الْإِثْمِ وَالْعُدْوَانِ", meaning: "অর্থ: সৎকর্ম ও তাকওয়ার কাজে তোমরা একে অন্যের সাহায্য করো এবং পাপ ও সীমালঙ্ঘনের কাজে একে অন্যের সাহায্য করো না।", ref: "সূরা আল-মায়িদাহ, আয়াত: ২" },
+        { arabic: "لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ", meaning: "অর্থ: যদি তোমরা কৃতজ্ঞতা প্রকাশ করো, তবে আমি অবশ্যই তোমাদের জন্য (নিয়ামত) বাড়িয়ে দেব।", ref: "সূরা ইবরাহীম, আয়াত: ৭" },
+        { arabic: "قُلْ هَلْ يَسْتَوِي الَّذِينَ يَعْلَمُونَ وَالَّذِينَ لَا يَعْلَمُونَ", meaning: "অর্থ: বলো, যারা জানে এবং যারা জানে না, তারা কি সমান হতে পারে?", ref: "সূরা আয-যুমার, আয়াত: ৯" },
+        { arabic: "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ", meaning: "অর্থ: হে আমাদের পালনকর্তা! আমাদেরকে দুনিয়াতে কল্যাণ দান করো এবং আখিরাতেও কল্যাণ দান করো, আর আমাদেরকে জাহান্নামের আজাব থেকে রক্ষা করো।", ref: "সূরা আল-বাকারা, আয়াত: ২০১" },
+        { arabic: "أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ", meaning: "অর্থ: জেনে রাখো, আল্লাহর স্মরণেই অন্তরসমূহ প্রশান্তি লাভ করে।", ref: "সূরা আর-রাদ, আয়াত: ২৮" },
+        { arabic: "وَاللَّهُ خَيْرٌ حَافِظًا ۖ وَهُوَ أَرْحَمُ الرَّاحِمِينَ", meaning: "অর্থ: আর আল্লাহই সর্বশ্রেষ্ঠ রক্ষাকারী এবং তিনিই সর্বশ্রেষ্ঠ দয়ালু।", ref: "সূরা ইউসুফ, আয়াত: ৬৪" },
+        { arabic: "يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ", meaning: "অর্থ: তোমাদের মধ্যে যারা ঈমান এনেছে এবং যাদেরকে জ্ঞান দান করা হয়েছে, আল্লাহ তাদের মর্যাদা বহু গুণে উন্নীত করবেন।", ref: "সূরা আল-মুজাদালাহ, আয়াত: ১১" },
+        { arabic: "وَقُولُوا لِلنَّاسِ حُسْنًا", meaning: "অর্থ: এবং মানুষের সাথে উত্তম ও সুন্দরভাবে কথা বলো।", ref: "সূরা আল-বাকারা, আয়াত: ৮৩" },
+        { arabic: "إِنَّ اللَّهَ مَعَ الَّذِينَ اتَّقَوا وَّالَّذِينَ هُم مُّحْسِنُونَ", meaning: "অর্থ: নিশ্চয়ই আল্লাহ তাদের সাথে আছেন, যারা তাকওয়া অবলম্বন করে এবং যারা সৎকর্মশীল।", ref: "সূরা আন-নাহল, আয়াত: ১২৮" },
+        { arabic: "وَمَا تَوْفِيقِي إِلَّا بِاللَّهِ ۚ عَلَيْهِ تَوَكَّلْتُ وَإِلَيْهِ أُنِيبُ", meaning: "অর্থ: আর আমার কোনো সাফল্য নেই আল্লাহর সাহায্য ছাড়া। তাঁরই ওপর আমি ভরসা করি এবং তাঁরই অভিমুখী হই।", ref: "সূরা হূদ, আয়াত: ৮৮" },
+        { arabic: "وَلا تَيأَسوا مِن رَوحِ اللَّهِ", meaning: "অর্থ: এবং আল্লাহর রহমত থেকে তোমরা নিরাশ হয়ো না।", ref: "সূরা ইউসুফ, আয়াত: ৮৭" },
+        { arabic: "حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ", meaning: "অর্থ: আমাদের জন্য আল্লাহই যথেষ্ট এবং তিনি কতই না উত্তম কর্মবিধায়ক!", ref: "সূরা আলে ইমরান, আয়াত: ১৭৩" },
+        { arabic: "وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا", meaning: "অর্থ: আর যে আল্লাহকে ভয় করে, আল্লাহ তার জন্য (সংকট থেকে) উত্তরণের পথ তৈরি করে দেন।", ref: "সূরা আত-তালাক, আয়াত: ২" },
+        { arabic: "إِنَّ الصَّلَاةَ تَنْهَىٰ عَنِ الْفَحْشَاءِ وَالْمُنكَرِ", meaning: "অর্থ: নিশ্চয়ই সালাত অশ্লীল ও মন্দ কাজ থেকে বিরত রাখে।", ref: "সূরা আল-আনকাবূত, আয়াত: ৪৫" },
+        { arabic: "وَاعْتَصِمُوا بِحَبْلِ اللَّهِ جَمِيعًا وَلَا تَفَرَّقُوا", meaning: "অর্থ: আর তোমরা সকলে আল্লাহর রজ্জুকে দৃঢ়ভাবে ধারণ করো এবং পরস্পর বিচ্ছিন্ন হয়ো না।", ref: "সূরা আলে ইমরান, আয়াত: ১০৩" },
+        { arabic: "لَا تَحْزَنْ إِنَّ اللَّهَ مَعَنَا", meaning: "অর্থ: দুশ্চিন্তা করো না, নিশ্চয়ই আল্লাহ আমাদের সাথে আছেন।", ref: "সূরা আত-তাওবাহ, আয়াত: ৪০" },
+        { arabic: "فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ", meaning: "অর্থ: অতএব তোমরা উভয়ে তোমাদের পালনকর্তার কোন কোন অনুগ্রহকে অস্বীকার করবে?", ref: "সূরা আর-রহমান, আয়াত: ১৩" },
+        { arabic: "وَأَحْسِنُوا ۛ إِنَّ اللَّهَ يُحِبُّ الْمُحْسِنِينَ", meaning: "অর্থ: এবং তোমরা সৎকাজ করো; নিশ্চয়ই আল্লাহ সৎকর্মশীলদের ভালোবাসেন।", ref: "সূরা আল-বাকারা, আয়াত: ১৯৫" },
+        { arabic: "رَبِّ اشْرَحْ لِي صَدْرِي ۝ وَيَسِّرْ لِي أَمْرِي", meaning: "অর্থ: হে আমার পালনকর্তা! আমার বক্ষ প্রশস্ত করে দিন এবং আমার কাজ সহজ করে দিন।", ref: "সূরা ত্বা-হা, আয়াত: ২৫-২৬" },
+        { arabic: "إِنَّ رَحْمَتَ اللَّهِ قَرِيبٌ مِّنَ الْمُحْسِنِينَ", meaning: "অর্থ: নিশ্চয়ই আল্লাহর রহমত সৎকর্মশীলদের অতি নিকটে।", ref: "সূরা আল-আ'রাফ, আয়াত: ৫৬" }
+    ];
 
-// ২. শিক্ষক ও কর্মচারীদের তালিকা (আপনি চাইলে নামগুলো এখান থেকে এডিট করতে পারবেন)
-const teachersData = [
-  { name: "মোঃ শামসুল ইসলাম", post: "সুপারিনটেনডেন্ট", img: "super.jpg" },
-  { name: "মাওলানা মোঃ আব্দুল হান্নান", post: "সহকারী সুপারিনটেনডেন্ট", img: "asst_super.jpg" },
-  { name: "এস. এম. তাহির", post: "সহকারী শিক্ষক (আইসিটি)", img: "teacher1.jpg" },
-  { name: "মোঃ মজিবর রহমান", post: "সহকারী মৌলভী", img: "teacher2.jpg" },
-  { name: "গোলাম মোস্তফা", post: "সহকারী শিক্ষক", img: "teacher3.jpg" },
-  { name: "মোঃ আঃ খালেক", post: "সহকারী শিক্ষক", img: "teacher4.jpg" },
-  { name: "মোছাঃ কাজুরী বিশ্বাস", post: "সহকারী শিক্ষিকা", img: "teacher5.jpg" },
-  { name: "মোমেনা খাতুন", post: "সহকারী শিক্ষিকা", img: "teacher6.jpg" },
-  { name: "মোঃ পিয়ারুল ইসলাম", post: "সহকারী শিক্ষক", img: "teacher7.jpg" },
-  { name: "রোসনী খাতুন", post: "সহকারী শিক্ষিকা", img: "teacher8.jpg" },
-  { name: "মোঃ আব্দুল আলিম", post: "সহকারী শিক্ষক", img: "teacher9.jpg" },
-  { name: "মোঃ আতিকুর রহমান", post: "সহকারী শিক্ষক", img: "teacher10.jpg" }
-];
+    const today = new Date();
+    const dayOfYear = Math.floor((today - new Date(today.getFullYear(), 0, 0)) / (1000 * 60 * 60 * 24));
+    const selectedAyat = dailyAyats[dayOfYear % dailyAyats.length];
 
-const staffData = [
-  { name: "অফিস সহকারী কাম কম্পিউটার অপারেটর", post: "প্রশাসনিক শাখা", img: "staff1.jpg" },
-  { name: "অফিস সহায়ক", post: "সহায়ক শাখা", img: "staff2.jpg" },
-  { name: "নিরাপত্তা কর্মী", post: "নিরাপত্তা শাখা", img: "staff3.jpg" },
-  { name: "আয়া", post: "সহায়ক শাখা", img: "staff4.jpg" }
-];
+    const banglaDate = today.toLocaleDateString('bn-BD', { day: 'numeric', month: 'long', year: 'numeric' });
+    document.getElementById('ayat-date').textContent = banglaDate;
+    document.getElementById('ayat-arabic').textContent = selectedAyat.arabic;
+    document.getElementById('ayat-meaning').textContent = selectedAyat.meaning;
+    document.getElementById('ayat-ref').textContent = selectedAyat.ref;
 
-document.getElementById("teacher-list").innerHTML = teachersData.map(t => `
-  <div class="p-card">
-    <img src="${t.img}" onerror="this.src='logo.jpg'" alt="${t.name}">
-    <h3 style="margin:6px 0 2px;font-size:16px;color:#004d40;">${t.name}</h3>
-    <p style="margin:0;font-size:13px;color:#555;">${t.post}</p>
-  </div>
-`).join("");
-
-document.getElementById("staff-list").innerHTML = staffData.map(s => `
-  <div class="p-card">
-    <img src="${s.img}" onerror="this.src='logo.jpg'" alt="${s.name}">
-    <h3 style="margin:6px 0 2px;font-size:16px;color:#004d40;">${s.name}</h3>
-    <p style="margin:0;font-size:13px;color:#555;">${s.post}</p>
-  </div>
-`).join("");
-
-// ৩. ফলাফল অনুসন্ধান ও মার্কশিট জেনারেটর
-const bnToEn = s => s.toString().replace(/[০-৯]/g, w => '0123456789'['০১২৩৪৫৬৭৮৯'.indexOf(w)]);
-const enToBn = s => s.toString().replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
-
-function getGP(m, half) {
-  let v = parseFloat(bnToEn(m));
-  if (isNaN(v)) return { g: '-', p: 0, f: false };
-  let p = half ? v * 2 : v;
-  if (p >= 80) return { g: 'A+', p: 5.00, f: false };
-  if (p >= 70) return { g: 'A',  p: 4.00, f: false };
-  if (p >= 60) return { g: 'A-', p: 3.50, f: false };
-  if (p >= 50) return { g: 'B',  p: 3.00, f: false };
-  if (p >= 40) return { g: 'C',  p: 2.00, f: false };
-  if (p >= 33) return { g: 'D',  p: 1.00, f: false };
-  return { g: 'F', p: 0.00, f: true };
-}
-
-async function findRes() {
-  const yr = document.getElementById("yr").value;
-  const ex = document.getElementById("ex").value;
-  const cl = document.getElementById("cl").value;
-  const rl = document.getElementById("rl").value.trim();
-  if (!rl) return alert("অনুগ্রহ করে রোল নম্বর লিখুন!");
-
-  const sig = document.getElementById("c-sig");
-  sig.src = `signatures/sig_class_${cl}.png`;
-  sig.onerror = function() { this.onerror = null; this.src = `sig_class_${cl}.png`; };
-
-  document.getElementById("ms-sub").textContent = `${ex === 'annual' ? 'বার্ষিক' : 'অর্ধ-বার্ষিক'} পরীক্ষার ফলাফল ${enToBn(yr)} (শ্রেণি: ${enToBn(cl)})`;
-  const file = `results_${yr}_${ex}_${cl}.csv`;
-
-  try {
-    const res = await fetch(file);
-    if (!res.ok) throw new Error();
-    const txt = await res.text();
-    const rows = txt.split(/\r?\n/).filter(r => r.trim());
-    const headers = rows[0].split(',').map(h => h.trim());
-    const target = parseInt(bnToEn(rl), 10);
-    let found = null;
-
-    for (let i = 1; i < rows.length; i++) {
-      const cols = rows[i].split(',').map(c => c.trim());
-      if (parseInt(bnToEn(cols[0]), 10) === target) { found = cols; break; }
-    }
-    if (!found) return alert("এই রোল নম্বরের ফলাফল পাওয়া যায়নি!");
-
-    document.getElementById("s-roll").textContent = found[0];
-    document.getElementById("s-name").textContent = found[1];
-    const tbody = document.getElementById("m-body");
-    tbody.innerHTML = "";
-
-    let sn = 1, tot = 0, pts = 0, cnt = 0, fail = false;
-    let cTot = "", cGpa = "", cStat = "", cPos = "";
-
-    for (let i = 2; i < headers.length; i++) {
-      const h = headers[i], hl = h.toLowerCase(), val = found[i] || "";
-      if (hl.includes("total") || hl.includes("মোট")) { cTot = val; continue; }
-      if (hl.includes("gpa") || hl.includes("জিপিএ")) { cGpa = val; continue; }
-      if (hl.includes("result") || hl.includes("ফলাফল")) { cStat = val; continue; }
-      if (hl.includes("position") || hl.includes("অবস্থান")) { cPos = val; continue; }
-      if (!val || val === "-") continue;
-
-      const gp = getGP(val, h.includes("৫০") || h.includes("50"));
-      const num = parseFloat(bnToEn(val));
-      if (!isNaN(num)) { tot += num; pts += gp.p; cnt++; if (gp.f) fail = true; }
-
-      tbody.innerHTML += `<tr><td>${enToBn(sn++)}</td><td style="text-align:left;">${h}</td><td>${val}</td><td>${gp.g}</td><td>${gp.p.toFixed(2)}</td></tr>`;
+    // ২. জন্ম তারিখ থেকে ৬০ বছরে অবসর হিসেব করে চাকরির বাকি সময় স্বয়ংক্রিয়ভাবে নির্ণয়
+    function toBanglaDigits(num) {
+        const banglaDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+        return num.toString().replace(/\d/g, d => banglaDigits[d]);
     }
 
-    document.getElementById("t-num").textContent = cTot || tot;
-    document.getElementById("t-gpa").textContent = cGpa || (fail ? "0.00" : (cnt ? (pts / cnt).toFixed(2) : "0.00"));
-    document.getElementById("t-stat").textContent = cStat || (fail ? "অকৃতকার্য" : "কৃতকার্য");
-    document.getElementById("t-pos").textContent = cPos || "-";
-  } catch (e) {
-    alert(`ফলাফলের ফাইল (${file}) পাওয়া যায়নি!`);
-  }
-}
+    function calculateRemainingService() {
+        const current = new Date();
+        current.setHours(0, 0, 0, 0);
 
-// ৪. PDF ডাউনলোড ফাংশন
-function getPDF() {
-  const roll = document.getElementById("s-roll").textContent;
-  if (roll === "-") return alert("আগে রোল নম্বর দিয়ে ফলাফল দেখুন!");
-  if (typeof html2pdf === "undefined") return window.print();
-  const el = document.getElementById("marksheet-area");
-  html2pdf().set({
-    margin: 0,
-    filename: `Marksheet_Roll_${bnToEn(roll)}.pdf`,
-    image: { type: "jpeg", quality: 0.98 },
-    html2canvas: { scale: 2, useCORS: true, allowTaint: true },
-    jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
-  }).from(el).save();
-}
+        document.querySelectorAll('.staff-card').forEach(card => {
+            const dobStr = card.getAttribute('data-dob');
+            if (!dobStr) return;
+
+            const parts = dobStr.split('-');
+            const birthYear = parseInt(parts[0], 10);
+            const birthMonth = parseInt(parts[1], 10) - 1;
+            const birthDay = parseInt(parts[2], 10);
+
+            const dobDate = new Date(birthYear, birthMonth, birthDay);
+            const dobFormatted = dobDate.toLocaleDateString('bn-BD', { day: 'numeric', month: 'short', year: 'numeric' });
+            const dobSpan = card.querySelector('.dob-text');
+            if (dobSpan) dobSpan.textContent = dobFormatted;
+
+            // ৬০ বছর পূর্ণ হওয়ার তারিখ (অবসরের তারিখ)
+            const retireDate = new Date(birthYear + 60, birthMonth, birthDay);
+            const serviceEl = card.querySelector('.service-remaining');
+
+            if (current >= retireDate) {
+                serviceEl.textContent = "চাকরির মেয়াদ পূর্ণ (অবসরপ্রাপ্ত)";
+                serviceEl.classList.add('service-retired');
+            } else {
+                let years = retireDate.getFullYear() - current.getFullYear();
+                let months = retireDate.getMonth() - current.getMonth();
+                let days = retireDate.getDate() - current.getDate();
+
+                if (days < 0) {
+                    months--;
+                    const prevMonthDays = new Date(retireDate.getFullYear(), retireDate.getMonth(), 0).getDate();
+                    days += prevMonthDays;
+                }
+                if (months < 0) {
+                    years--;
+                    months += 12;
+                }
+
+                serviceEl.textContent = `চাকরি বাকি: ${toBanglaDigits(years)} বছর ${toBanglaDigits(months)} মাস ${toBanglaDigits(days)} দিন`;
+            }
+        });
+    }
+
+    calculateRemainingService();
 </script>
 
 </body>
